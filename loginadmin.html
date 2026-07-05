@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login Admin - WibuMart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body" data-page="loginadmin">
+  <main class="auth-shell">
+    <section class="auth-brand">
+      <a class="brand-lockup" href="login.html" aria-label="WibuMart">
+        <span class="brand-mark">W</span>
+        <span>WibuMart</span>
+      </a>
+      <div class="auth-copy">
+        <p class="eyebrow">Doujin Seller Gate</p>
+        <h1>Buka booth online yang terasa seperti event hall.</h1>
+        <p>Masuk sebagai seller, susun katalog, lalu biarkan pembeli menemukan item terbaik dari tokomu.</p>
+      </div>
+      <div class="auth-showcase seller-showcase" aria-label="Etalase seller WibuMart">
+        <img class="showcase-main" src="assets/products/hoodie-sakura.svg" alt="Hoodie sakura">
+        <div class="showcase-stack">
+          <img src="assets/products/tote-matsuri.svg" alt="Tote bag matsuri">
+          <img src="assets/products/keychain-daruma.svg" alt="Keychain daruma">
+        </div>
+      </div>
+      <div class="ticket-strip seller-ticket" aria-label="WibuMart seller pass">
+        <span>Seller Pass</span>
+        <strong>WBM-BOOTH-01</strong>
+      </div>
+    </section>
+
+    <section class="auth-card" aria-labelledby="loginAdminTitle">
+      <h2 id="loginAdminTitle">Login seller</h2>
+      <p class="muted">Kelola produk, stok, gambar, payment, dan status pengiriman.</p>
+      <div class="notice" id="adminLoginMessage" hidden></div>
+      <form id="adminLoginForm" class="form-stack">
+        <label>
+          Email admin
+          <input type="email" name="email" placeholder="admin@email.com" autocomplete="email" required>
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" placeholder="Minimal 6 karakter" autocomplete="current-password" required>
+        </label>
+        <button class="btn btn-primary" type="submit">Masuk dashboard</button>
+      </form>
+      <p class="switch-page">Belum punya akun admin? <a href="registeradmin.html">Daftar admin</a></p>
+      <p class="switch-page">Masuk sebagai pembeli? <a href="login.html">Login user</a></p>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register Admin - WibuMart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body" data-page="registeradmin">
+  <main class="auth-shell">
+    <section class="auth-brand">
+      <a class="brand-lockup" href="login.html" aria-label="WibuMart">
+        <span class="brand-mark">W</span>
+        <span>WibuMart</span>
+      </a>
+      <div class="auth-copy">
+        <p class="eyebrow">Open Booth</p>
+        <h1>Buka toko merchandise Jepang milikmu.</h1>
+        <p>Nomor WhatsApp menjadi identitas toko, sementara order utama tetap tercatat lewat payment dan pengiriman WibuMart.</p>
+      </div>
+      <div class="mini-catalog">
+        <img src="assets/products/hoodie-sakura.svg" alt="Hoodie sakura">
+        <img src="assets/products/keychain-daruma.svg" alt="Keychain daruma">
+        <img src="assets/products/ramen-bowl.svg" alt="Ramen bowl">
+      </div>
+    </section>
+
+    <section class="auth-card" aria-labelledby="registerAdminTitle">
+      <h2 id="registerAdminTitle">Daftar seller</h2>
+      <p class="muted">Identitas ini dipakai untuk dashboard toko dan pesanan.</p>
+      <div class="notice" id="adminRegisterMessage" hidden></div>
+      <form id="adminRegisterForm" class="form-stack">
+        <label>
+          Nama pemilik
+          <input type="text" name="name" placeholder="Nama kamu" autocomplete="name" required>
+        </label>
+        <label>
+          Nama toko
+          <input type="text" name="store_name" placeholder="Contoh: Sakura Hobby Store" required>
+        </label>
+        <label>
+          Email admin
+          <input type="email" name="email" placeholder="admin@email.com" autocomplete="email" required>
+        </label>
+        <label>
+          Nomor WhatsApp toko
+          <input type="tel" name="whatsapp" placeholder="08xxxxxxxxxx" autocomplete="tel" required>
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" placeholder="Minimal 6 karakter" autocomplete="new-password" required>
+        </label>
+        <label>
+          Ulangi password
+          <input type="password" name="confirm_password" placeholder="Ketik ulang password" autocomplete="new-password" required>
+        </label>
+        <button class="btn btn-primary" type="submit">Daftar admin</button>
+      </form>
+      <p class="switch-page">Sudah punya akun admin? <a href="loginadmin.html">Login admin</a></p>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WibuMart - Marketplace Budaya Jepang</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="index">
+  <header class="topbar">
+    <a class="brand-lockup" href="index.html" aria-label="WibuMart">
+      <span class="brand-mark">W</span>
+      <span>WibuMart</span>
+    </a>
+    <nav class="topnav" aria-label="Navigasi utama">
+      <a href="#catalog">Katalog</a>
+      <a href="#deals">Promo</a>
+      <button class="link-button" id="orderHistoryBtn" type="button">Riwayat</button>
+    </nav>
+    <div class="top-actions">
+      <span class="user-pill" id="userName">Pembeli</span>
+      <button class="btn btn-ghost cart-button" id="openCartBtn" type="button">
+        Keranjang
+        <span id="cartCount" class="badge-count">0</span>
+      </button>
+      <button class="btn btn-dark" id="logoutBtn" type="button">Keluar</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="otaku-hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Akiba Merch Market</p>
+        <h1>Etalase merch anime untuk kolektor garis keras.</h1>
+        <p>Figure, hoodie, manga, acrylic stand, poster, dan barang event tersusun seperti jalan kecil di Akihabara.</p>
+        <form class="search-bar" id="searchForm" role="search">
+          <input id="searchInput" type="search" placeholder="Cari poster, figure, hoodie, manga..." autocomplete="off">
+          <button class="btn btn-primary" type="submit">Cari</button>
+        </form>
+      </div>
+      <div class="hero-scene" aria-label="Koleksi produk WibuMart">
+        <img class="hero-item hero-main" src="assets/products/figure-samurai.svg" alt="Figure samurai">
+        <img class="hero-item hero-float-one" src="assets/products/hoodie-sakura.svg" alt="Hoodie sakura">
+        <img class="hero-item hero-float-two" src="assets/products/poster-akihabara.svg" alt="Poster Akihabara">
+        <span class="manga-sfx">Limited Drop</span>
+      </div>
+    </section>
+
+    <section class="deal-strip" id="deals">
+      <div>
+        <strong>Matsuri voucher</strong>
+        <span>WELCOME10 memberi diskon 10% maksimal Rp50.000.</span>
+      </div>
+      <div>
+        <strong>Gratis ongkir</strong>
+        <span>Otomatis untuk belanja minimal Rp250.000 di checkout.</span>
+      </div>
+      <div>
+        <strong>Stok real-time</strong>
+        <span>Barang koleksi langsung berkurang setelah payment.</span>
+      </div>
+    </section>
+
+    <section class="store-grid" id="catalog">
+      <aside class="filter-panel">
+        <div class="filter-group">
+          <h2>Kategori</h2>
+          <div class="category-list" id="categoryList"></div>
+        </div>
+        <div class="filter-group">
+          <h2>Urutkan</h2>
+          <select id="sortSelect">
+            <option value="popular">Paling populer</option>
+            <option value="price-low">Harga terendah</option>
+            <option value="price-high">Harga tertinggi</option>
+            <option value="stock">Stok terbanyak</option>
+          </select>
+        </div>
+        <div class="filter-group stat-box">
+          <span>Total item</span>
+          <strong id="productTotal">0</strong>
+        </div>
+        <div class="filter-group stat-box">
+          <span>Wishlist</span>
+          <strong id="wishlistTotal">0</strong>
+        </div>
+      </aside>
+
+      <section class="product-area">
+        <div class="section-title">
+          <h2>Produk tersedia</h2>
+          <span id="activeFilter">Semua kategori</span>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="productModal" hidden>
+    <section class="modal-card product-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="icon-close" id="closeProductModal" type="button" aria-label="Tutup">x</button>
+      <img id="modalImage" alt="">
+      <div class="modal-content">
+        <span id="modalCategory" class="tag"></span>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDescription"></p>
+        <div class="price-row">
+          <strong id="modalPrice"></strong>
+          <span id="modalStock"></span>
+        </div>
+        <label class="qty-control">
+          Jumlah
+          <input id="modalQty" type="number" min="1" value="1">
+        </label>
+        <div class="modal-actions">
+          <button class="btn btn-outline" id="modalAddCart" type="button">Masukkan keranjang</button>
+          <button class="btn btn-primary" id="modalBuyNow" type="button">Langsung payment</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Keranjang belanja" hidden>
+    <div class="drawer-header">
+      <div>
+        <p class="eyebrow">Keranjang</p>
+        <h2>Isi belanja</h2>
+      </div>
+      <button class="icon-close" id="closeCartBtn" type="button" aria-label="Tutup">x</button>
+    </div>
+    <div class="cart-list" id="cartList"></div>
+    <div class="cart-summary">
+      <div>
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">Rp0</strong>
+      </div>
+      <button class="btn btn-primary" id="checkoutCartBtn" type="button">Checkout keranjang</button>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="ordersModal" hidden>
+    <section class="modal-card orders-modal" role="dialog" aria-modal="true" aria-labelledby="ordersTitle">
+      <button class="icon-close" id="closeOrdersModal" type="button" aria-label="Tutup">x</button>
+      <h2 id="ordersTitle">Riwayat pesanan</h2>
+      <div id="ordersList" class="orders-list"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="script.js"></script>
+</body>
+</html>

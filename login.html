@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - WibuMart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body" data-page="login">
+  <main class="auth-shell">
+    <section class="auth-brand">
+      <a class="brand-lockup" href="login.html" aria-label="WibuMart">
+        <span class="brand-mark">W</span>
+        <span>WibuMart</span>
+      </a>
+      <div class="auth-copy">
+        <p class="eyebrow">Akiba Night Gate</p>
+        <h1>Masuk ke district merch favoritmu.</h1>
+        <p>Rak koleksi WibuMart dibuat untuk pemburu figure, manga, apparel, dan drop event yang tidak mau ketinggalan.</p>
+      </div>
+      <div class="auth-showcase" aria-label="Koleksi unggulan WibuMart">
+        <img class="showcase-main" src="assets/products/figure-samurai.svg" alt="Mini figure samurai">
+        <div class="showcase-stack">
+          <img src="assets/products/poster-akihabara.svg" alt="Poster anime Akihabara">
+          <img src="assets/products/acrylic-stand.svg" alt="Acrylic stand idol">
+        </div>
+      </div>
+      <div class="ticket-strip" aria-label="WibuMart collector pass">
+        <span>Collector Pass</span>
+        <strong>WBM-OTAKU-07</strong>
+      </div>
+    </section>
+
+    <section class="auth-card" aria-labelledby="loginTitle">
+      <h2 id="loginTitle">Login pembeli</h2>
+      <p class="muted">Buka wishlist, keranjang, dan riwayat order koleksimu.</p>
+      <div class="notice" id="loginMessage" hidden></div>
+      <form id="loginForm" class="form-stack">
+        <label>
+          Email
+          <input type="email" name="email" placeholder="nama@email.com" autocomplete="email" required>
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" placeholder="Minimal 6 karakter" autocomplete="current-password" required>
+        </label>
+        <button class="btn btn-primary" type="submit">Masuk ke toko</button>
+      </form>
+      <p class="switch-page">Belum punya akun? <a href="register.html">Daftar sekarang</a></p>
+      <p class="switch-page">Ingin berjualan? <a href="loginadmin.html">Masuk sebagai admin</a></p>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

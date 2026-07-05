@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - WibuMart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="admin">
+  <header class="topbar">
+    <a class="brand-lockup" href="admin.html" aria-label="WibuMart Admin">
+      <span class="brand-mark">W</span>
+      <span>WibuMart Admin</span>
+    </a>
+    <nav class="topnav" aria-label="Navigasi admin">
+      <a href="index.html">Lihat toko</a>
+      <a href="#productForm">Tambah produk</a>
+      <a href="#ordersPanel">Pesanan</a>
+    </nav>
+    <div class="top-actions">
+      <span class="user-pill" id="adminName">Admin</span>
+      <button class="btn btn-dark" id="adminLogoutBtn" type="button">Keluar</button>
+    </div>
+  </header>
+
+  <main class="admin-layout">
+    <section class="admin-hero">
+      <div>
+        <p class="eyebrow">Seller Center</p>
+        <h1>Dashboard produk</h1>
+        <p id="adminStoreInfo">Kelola katalog toko, harga, stok, deskripsi, gambar, dan status posting.</p>
+      </div>
+      <div class="admin-stats">
+        <div class="stat-box">
+          <span>Total produk</span>
+          <strong id="adminProductTotal">0</strong>
+        </div>
+        <div class="stat-box">
+          <span>Produk aktif</span>
+          <strong id="adminActiveTotal">0</strong>
+        </div>
+        <div class="stat-box">
+          <span>Pesanan masuk</span>
+          <strong id="adminOrderTotal">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-grid">
+      <section class="checkout-panel" aria-labelledby="productFormTitle">
+        <h2 id="productFormTitle">Tambah produk</h2>
+        <p class="muted">Isi data produk yang akan tampil di katalog user.</p>
+        <div class="notice" id="adminProductMessage" hidden></div>
+        <form id="productForm" class="form-stack" enctype="multipart/form-data">
+          <input type="hidden" name="id" id="productId">
+          <label>
+            SKU
+            <input type="text" name="sku" id="productSku" placeholder="Kosongkan untuk otomatis">
+          </label>
+          <label>
+            Nama produk
+            <input type="text" name="name" id="productName" placeholder="Contoh: Hoodie Kitsune" required>
+          </label>
+          <label>
+            Kategori
+            <select name="category" id="productCategory" required>
+              <option value="">Pilih kategori</option>
+              <option value="Poster">Poster</option>
+              <option value="Figure">Figure</option>
+              <option value="Apparel">Apparel</option>
+              <option value="Aksesoris">Aksesoris</option>
+              <option value="Manga">Manga</option>
+              <option value="Stationery">Stationery</option>
+              <option value="Collectible">Collectible</option>
+              <option value="Homeware">Homeware</option>
+            </select>
+          </label>
+          <label>
+            Harga
+            <input type="number" name="price" id="productPrice" min="1" step="1" placeholder="150000" required>
+          </label>
+          <label>
+            Stok
+            <input type="number" name="stock" id="productStock" min="0" step="1" placeholder="10" required>
+          </label>
+          <label class="image-uploader" id="productImageDrop">
+            <span>Gambar produk</span>
+            <input type="hidden" name="image_url" id="productImage">
+            <input class="sr-only" type="file" name="image_file" id="productImageFile" accept="image/png,image/jpeg">
+            <span class="dropzone-copy">
+              <strong>Drag file JPG/PNG ke sini</strong>
+              <small>atau klik untuk memilih dari file manager</small>
+            </span>
+            <img id="productImagePreview" alt="Preview gambar produk" hidden>
+          </label>
+          <label>
+            Badge
+            <input type="text" name="badge" id="productBadge" placeholder="New, Limited, Promo">
+          </label>
+          <label>
+            Deskripsi
+            <textarea name="description" id="productDescription" rows="4" placeholder="Deskripsi barang" required></textarea>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" name="is_active" id="productActive" checked>
+            Posting produk di katalog
+          </label>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" id="saveProductBtn">Posting produk</button>
+            <button class="btn btn-outline" type="button" id="resetProductBtn">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="product-area">
+        <div class="section-title">
+          <h2>Produk toko</h2>
+          <span>CRUD admin</span>
+        </div>
+        <div class="admin-product-list" id="adminProductList"></div>
+      </section>
+    </section>
+
+    <section class="checkout-panel seller-orders-panel" id="ordersPanel" aria-labelledby="ordersPanelTitle">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">Fulfillment</p>
+          <h2 id="ordersPanelTitle">Pesanan masuk</h2>
+        </div>
+        <span>Payment dan pengiriman</span>
+      </div>
+      <div class="admin-order-list" id="adminOrdersList"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="script.js"></script>
+</body>
+</html>

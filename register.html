@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register - WibuMart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body" data-page="register">
+  <main class="auth-shell">
+    <section class="auth-brand">
+      <a class="brand-lockup" href="login.html" aria-label="WibuMart">
+        <span class="brand-mark">W</span>
+        <span>WibuMart</span>
+      </a>
+      <div class="auth-copy">
+        <p class="eyebrow">New Collector</p>
+        <h1>Buat akun dan mulai isi rak koleksimu.</h1>
+        <p>Wishlist, keranjang, alamat, dan riwayat order akan tersimpan di akun pembeli WibuMart.</p>
+      </div>
+      <div class="mini-catalog">
+        <img src="assets/products/poster-akihabara.svg" alt="Poster anime Akihabara">
+        <img src="assets/products/figure-samurai.svg" alt="Mini figure samurai">
+        <img src="assets/products/acrylic-stand.svg" alt="Acrylic stand anime">
+      </div>
+    </section>
+
+    <section class="auth-card" aria-labelledby="registerTitle">
+      <h2 id="registerTitle">Daftar pembeli</h2>
+      <p class="muted">Data ini dipakai untuk checkout dan pengiriman.</p>
+      <div class="notice" id="registerMessage" hidden></div>
+      <form id="registerForm" class="form-stack">
+        <label>
+          Nama lengkap
+          <input type="text" name="name" placeholder="Nama kamu" autocomplete="name" required>
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" placeholder="nama@email.com" autocomplete="email" required>
+        </label>
+        <label>
+          Nomor HP
+          <input type="tel" name="phone" placeholder="08xxxxxxxxxx" autocomplete="tel" required>
+        </label>
+        <label>
+          Alamat pengiriman
+          <textarea name="address" rows="3" placeholder="Alamat lengkap" required></textarea>
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" placeholder="Minimal 6 karakter" autocomplete="new-password" required>
+        </label>
+        <label>
+          Ulangi password
+          <input type="password" name="confirm_password" placeholder="Ketik ulang password" autocomplete="new-password" required>
+        </label>
+        <button class="btn btn-primary" type="submit">Daftar</button>
+      </form>
+      <p class="switch-page">Sudah punya akun? <a href="login.html">Kembali login</a></p>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

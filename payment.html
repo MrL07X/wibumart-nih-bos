@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payment - WibuMart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="payment">
+  <header class="topbar">
+    <a class="brand-lockup" href="index.html" aria-label="WibuMart">
+      <span class="brand-mark">W</span>
+      <span>WibuMart</span>
+    </a>
+    <div class="top-actions">
+      <a class="btn btn-ghost" href="index.html">Kembali belanja</a>
+      <button class="btn btn-dark" id="logoutBtn" type="button">Keluar</button>
+    </div>
+  </header>
+
+  <main class="checkout-layout">
+    <section class="checkout-panel">
+      <p class="eyebrow">Payment</p>
+      <h1>Konfirmasi pembayaran</h1>
+      <div id="checkoutItems" class="checkout-items"></div>
+      <div class="coupon-row">
+        <input id="couponInput" type="text" placeholder="Kode voucher">
+        <button class="btn btn-outline" id="applyCouponBtn" type="button">Pakai</button>
+      </div>
+      <div class="price-breakdown">
+        <div><span>Subtotal</span><strong id="paySubtotal">Rp0</strong></div>
+        <div><span>Diskon</span><strong id="payDiscount">Rp0</strong></div>
+        <div><span>Ongkir</span><strong id="payShipping">Rp0</strong></div>
+        <div class="grand-total"><span>Total</span><strong id="payTotal">Rp0</strong></div>
+      </div>
+    </section>
+
+    <section class="checkout-panel">
+      <h2>Data pembayaran</h2>
+      <div class="notice" id="paymentMessage" hidden></div>
+      <form id="paymentForm" class="form-stack">
+        <label>
+          Alamat pengiriman
+          <textarea id="shippingAddress" name="shipping_address" rows="4" required></textarea>
+        </label>
+        <label>
+          Metode pembayaran
+          <select id="paymentMethod" name="payment_method" required>
+            <option value="Transfer Bank">Transfer Bank</option>
+            <option value="E-Wallet">E-Wallet</option>
+            <option value="COD">COD</option>
+            <option value="Virtual Account">Virtual Account</option>
+          </select>
+        </label>
+        <label>
+          Pengiriman
+          <select id="shippingService" name="shipping_service" required>
+            <option value="hemat">WibuMart Hemat - 4-6 hari</option>
+            <option value="regular" selected>WibuMart Regular - 2-3 hari</option>
+            <option value="express">WibuMart Express - besok sampai</option>
+          </select>
+        </label>
+        <div class="shipping-note" id="shippingNote">Kurir akan dihitung otomatis dari alamat dan total belanja.</div>
+        <label>
+          Catatan
+          <textarea id="orderNotes" name="notes" rows="3" placeholder="Opsional"></textarea>
+        </label>
+        <button class="btn btn-primary" type="submit">Bayar sekarang</button>
+      </form>
+    </section>
+  </main>
+  <div class="toast" id="toast" hidden></div>
+  <script src="script.js"></script>
+</body>
+</html>
